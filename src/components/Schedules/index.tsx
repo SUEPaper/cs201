@@ -1,4 +1,4 @@
-import React from "react";
+import React, {type ReactNode} from 'react';
 
 type WeekListItem = {
     time: string,
@@ -13,7 +13,7 @@ const WeekLists: WeekListItem[] = [
 ]
 
 
-function WeekList(): JSX.Element {
+function WeekList(): ReactNode {
     return (
         <div>
 
@@ -21,7 +21,7 @@ function WeekList(): JSX.Element {
     )
 }
 
-function Schedules(): JSX.Element {
+function Schedules(): ReactNode {
 
     return (
         <div className="w-3/5 my-14 mx-auto">

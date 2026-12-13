@@ -1,19 +1,19 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
-const math = require('remark-math');
-const katex = require('rehype-katex');
+import {themes as prismThemes} from 'prism-react-renderer';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Python程序设计',
   tagline: 'Dinosaurs are cool',
   url: 'https://suepaper.github.io',
-  baseUrl: '/cs201',
+  baseUrl: '/cs201/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   favicon: 'img/logo.png',
 
   // GitHub pages deployment config.
@@ -30,13 +30,13 @@ const config = {
   },
 
   plugins: [
-    async function myPlugin(context, options) {
+    async function myPlugin() {
       return {
-        name: "docusaurus-tailwindcss",
+        name: 'docusaurus-tailwindcss',
         configurePostCss(postcssOptions) {
           // Appends TailwindCSS and AutoPrefixer.
-          postcssOptions.plugins.push(require("tailwindcss"));
-          postcssOptions.plugins.push(require("autoprefixer"));
+          postcssOptions.plugins.push(tailwindcss);
+          postcssOptions.plugins.push(autoprefixer);
           return postcssOptions;
         },
       };
@@ -45,6 +45,9 @@ const config = {
 
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
   },
   themes: ['@docusaurus/theme-mermaid'],
 
@@ -54,15 +57,14 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
-          routeBasePath: "/",
-          sidebarPath: require.resolve('./sidebars.js'),
-          remarkPlugins: [math],
-          rehypePlugins: [katex],
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
+          routeBasePath: '/',
+          sidebarPath: './sidebars.js',
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
         },
+        blog: false,
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: './src/css/custom.css',
         },
       }),
     ],
@@ -83,10 +85,6 @@ const config = {
     ({
       navbar: {
         title: 'CS 201: Python程序设计',
-        // logo: {
-        //   alt: 'My Site Logo',
-        //   src: 'img/logo.svg',
-        // },
         items: [
           {
             type: 'docSidebar',
@@ -107,22 +105,9 @@ const config = {
             label: '实验',
           },
           {
-            type: 'docSidebar',
+            href: 'https://guileless-begonia-f0d3b4.netlify.app',
+            label: 'Python实训助手',
             position: 'left',
-            sidebarId: 'spiderSidebar',
-            label: '网络爬虫基础',
-          },
-          {
-            type: 'docSidebar',
-            position: 'left',
-            sidebarId: 'mongodbSidebar',
-            label: 'Python MongoDB基础',
-          },
-          {
-            type: 'docSidebar',
-            position: 'left',
-            sidebarId: 'webSidebar',
-            label: 'Python Web基础',
           },
           {
             type: 'docSidebar',
@@ -130,22 +115,15 @@ const config = {
             sidebarId: 'gitSidebar',
             label: 'Git代码管理',
           },
-          // {to: '/blog', label: 'Blog', position: 'left'},
-          // {
-          //   href: 'https://github.com/facebook/docusaurus',
-          //   label: 'GitHub',
-          //   position: 'right',
-          // },
         ],
       },
       footer: {
         style: 'dark',
-
-        copyright: `<div>本网站仅供教学使用，自创内容采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC BY-NC-SA 4.0 CN</a>许可协议发布，其他借鉴参考内容许可协议请参考原文许可协议。<div>`
+        copyright: `<div>本网站仅供教学使用，自创内容采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC BY-NC-SA 4.0 CN</a>许可协议发布，其他借鉴参考内容许可协议请参考原文许可协议。</div>`,
       },
       prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
+        theme: prismThemes.github,
+        darkTheme: prismThemes.dracula,
         additionalLanguages: ['java', 'latex'],
         magicComments: [
           {
@@ -162,4 +140,4 @@ const config = {
     }),
 };
 
-module.exports = config;
+export default config;

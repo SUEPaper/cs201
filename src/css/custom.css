@@ -6,13 +6,6 @@
 
 /* You can override the default Infima variables here. */
 :root {
-  /* --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e; */
   --ifm-color-primary: #126bae;
   --ifm-color-primary-dark: #10609d;
   --ifm-color-primary-darker: #0f5b94;
@@ -21,26 +14,81 @@
   --ifm-color-primary-lighter: #157bc8;
   --ifm-color-primary-lightest: #178be2;
   --ifm-code-font-size: 95%;
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Homepage design tokens */
+  --cs-page-bg: #f8fafc;
+  --cs-surface: #ffffff;
+  --cs-surface-subtle: #f1f5f9;
+  --cs-border: #e2e8f0;
+  --cs-border-hover: #93c5fd;
+  --cs-ink-primary: #0f172a;
+  --cs-ink-secondary: #334155;
+  --cs-ink-muted: #64748b;
+  --cs-accent: #126bae;
+  --cs-accent-hover: #0d4b7a;
+  --cs-notice-bg: #fffbeb;
+  --cs-notice-border: #d97706;
+  --cs-notice-ink: #78350f;
+  --cs-avatar-ring: rgba(18, 107, 174, 0.2);
+  --cs-hero-bg: linear-gradient(135deg, #0b2948 0%, #104a80 56%, #126bae 100%);
+  --cs-fs-heading: 1.5rem;
+  --cs-fs-body: 1rem;
+  --cs-fs-sm: 0.875rem;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  /* --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf; */
-  --ifm-color-primary: #983680;
-  --ifm-color-primary-dark: #893173;
-  --ifm-color-primary-darker: #812e6d;
-  --ifm-color-primary-darkest: #6a265a;
-  --ifm-color-primary-light: #a73b8d;
-  --ifm-color-primary-lighter: #af3e93;
-  --ifm-color-primary-lightest: #c04ca3;
+  --ifm-color-primary: #58a6ff;
+  --ifm-color-primary-dark: #3893ff;
+  --ifm-color-primary-darker: #288aff;
+  --ifm-color-primary-darkest: #0070f3;
+  --ifm-color-primary-light: #78b9ff;
+  --ifm-color-primary-lighter: #88c2ff;
+  --ifm-color-primary-lightest: #b8dcff;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  --cs-page-bg: #0b1120;
+  --cs-surface: #111c30;
+  --cs-surface-subtle: #17243b;
+  --cs-border: #23324d;
+  --cs-border-hover: #3b82f6;
+  --cs-ink-primary: #f1f5f9;
+  --cs-ink-secondary: #cbd5e1;
+  --cs-ink-muted: #94a3b8;
+  --cs-accent: #58a6ff;
+  --cs-accent-hover: #78b9ff;
+  --cs-notice-bg: rgba(217, 119, 6, 0.14);
+  --cs-notice-border: #f59e0b;
+  --cs-notice-ink: #fde68a;
+  --cs-avatar-ring: rgba(88, 166, 255, 0.3);
+  --cs-hero-bg: linear-gradient(135deg, #07192e 0%, #0d3259 58%, #124c82 100%);
+}
+
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
+}
+
+.navbar__link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.footer--dark a {
+  color: #93c5fd;
+}
+
+.footer--dark a:hover {
+  color: #dbeafe;
 }
 
 @tailwind base;
